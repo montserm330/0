@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mohamed Montser Ramadan - Portfolio</title>
+  <style>
+    /* Reset */
+    * {margin:0;padding:0;box-sizing:border-box;}
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      background: radial-gradient(ellipse at bottom, #0d1b2a, #000000);
+      overflow-x: hidden;
+    }
+
+    /* Stars background */
+    #stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    header {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+      animation: fadeInDown 2s ease;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      color: #9f7aea;
+      animation: fadeInUp 2s ease;
+    }
+
+    @keyframes fadeInDown {
+      from {opacity:0; transform:translateY(-50px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+    @keyframes fadeInUp {
+      from {opacity:0; transform:translateY(50px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 4rem 2rem;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .skill-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 2rem;
+      border-radius: 1rem;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .skill-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 20px #9f7aea;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(0,0,0,0.8);
+    }
+    a {color:#9f7aea;text-decoration:none;}
+    a:hover {text-decoration:underline;}
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <header>
+    <h1 id="typed-text"></h1>
+    <h2>Faculty of Engineering, Mechatronics Department</h2>
+  </header>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I am Mohamed Montser Ramadan, a mechatronics engineering student passionate about Embedded Systems, Robotics, and Smart Solutions.</p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <ul>
+      <li><strong>Smart Home:</strong> Arduino-based system integrating gas detection, smart door lock, lighting control, and garage automation.</li>
+      <li><strong>Elevator System Prototype:</strong> Designed in SolidWorks and physically implemented to simulate real elevator functionality.</li>
+      <li><strong>GDG Final Project:</strong> Line-following robot car using Arduino and IR sensors (2nd place award).</li>
+      <li><strong>Multi-Functional Car:</strong> Bluetooth controlled RC car with robotic arm and line following mode.</li>
+      <li><strong>Robotiva IEEE Competition:</strong> Multifunctional robot with line following, obstacle avoidance, and robotic arm.</li>
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill-card">Arduino</div>
+      <div class="skill-card">SolidWorks</div>
+      <div class="skill-card">C++</div>
+      <div class="skill-card">Embedded Systems</div>
+      <div class="skill-card">Robotics</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>📞 01212109912</p>
+    <p>📧 <a href="mailto:montserm330@gmail.com">montserm330@gmail.com</a></p>
+    <p>🔗 <a href="https://www.linkedin.com/in/mohamed-montser/" target="_blank">LinkedIn Profile</a></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Mohamed Montser Ramadan</p>
+  </footer>
+
+  <script>
+    // Typing animation
+    const text = "Mohamed Montser Ramadan";
+    let i = 0;
+    function typing() {
+      if (i < text.length) {
+        document.getElementById("typed-text").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 100);
+      }
+    }
+    typing();
+
+    // Scroll reveal sections
+    const sections = document.querySelectorAll("section");
+    window.addEventListener("scroll", () => {
+      sections.forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          sec.classList.add("visible");
+        }
+      });
+    });
+
+    // Stars animation
+    const canvas = document.getElementById("stars");
+    const ctx = canvas.getContext("2d");
+    let stars = [];
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = [];
+      for (let i = 0; i < 200; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 1.5,
+          alpha: Math.random(),
+          dx: (Math.random() - 0.5) * 0.5,
+          dy: (Math.random() - 0.5) * 0.5
+        });
+      }
+    }
+    function animateStars() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      stars.forEach(s => {
+        s.x += s.dx;
+        s.y += s.dy;
+        if (s.x < 0 || s.x > canvas.width) s.dx *= -1;
+        if (s.y < 0 || s.y > canvas.height) s.dy *= -1;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.radius, 0, Math.PI*2);
+        ctx.fillStyle = "rgba(255,255,255,"+s.alpha+")";
+        ctx.fill();
+      });
+      requestAnimationFrame(animateStars);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+    animateStars();
+  </script>
+</body>
+</html>
